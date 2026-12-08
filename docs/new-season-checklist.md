@@ -19,6 +19,9 @@ Reference run: 2026 season was prepared 2025-12-29 → 2026-02-03.
 
 ## 1. Google side (no code)
 
+Spreadsheet rollover (renames, titles, year-column shift): see
+[`spreadsheet-2027-rollover.md`](spreadsheet-2027-rollover.md).
+
 - [ ] Drive `FSGT 71/Calendriers/<année>`: create the folder, copy last season's calendar
       sheet into it, share **Anyone with the link → Viewer**.
 - [ ] New Google Forms for the season (URLs change every year, see step 3):
