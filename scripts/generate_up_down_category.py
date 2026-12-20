@@ -13,8 +13,8 @@ SCOPES = [
     "https://www.googleapis.com/auth/drive.readonly",
     "https://www.googleapis.com/auth/spreadsheets.readonly",
 ]
-SHEET_ID = "166fwY5sN_MFPDloIjEKg1aR7ZW72kKc9"
-SHEET_NAME = "Licenciés FSGT"
+SHEET_ID = "1vXY6xaDG4NpnGr119Vi-2xvX_aC6YYkp"
+SHEET_NAME = "Licenciés 2027"
 SEASON_YEAR = 2027
 
 category_mapping = {
