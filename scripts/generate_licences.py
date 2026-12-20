@@ -14,7 +14,7 @@ SCOPES = [
     "https://www.googleapis.com/auth/spreadsheets.readonly",
 ]
 SHEET_ID = "1vXY6xaDG4NpnGr119Vi-2xvX_aC6YYkp"
-SHEET_NAME = "Licenciés 2027"
+SHEET_NAME = "Licenciés FSGT"
 SEASON_YEAR = 2027
 
 
