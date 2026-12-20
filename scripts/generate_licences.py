@@ -93,7 +93,7 @@ def generate_markdown_webpage(filename, service_account_info):
     file_handle.seek(0)
 
     df_licences = pd.read_excel(
-        file_handle, sheet_name=SHEET_NAME, skiprows=2, usecols="B:S"
+        file_handle, sheet_name=SHEET_NAME, skiprows=2, usecols="B:T"
     )
     df_licences["Date"] = pd.to_datetime(df_licences["Date"], dayfirst=True)
     df_licences = _filter_licences(df_licences)
