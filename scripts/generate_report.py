@@ -7,6 +7,9 @@ import pandas as pd
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
+# Single password shared with all users; the check happens in the browser only.
+REPORT_PASSWORD = "fsgt71"
+
 
 def get_folder_id(service, folder_name, parent_id=None):
     """Get the folder id from the folder name.
@@ -176,7 +179,31 @@ template: page
         )
         df = list_pdf_files(service_account_info)
 
-        report_listing = '<div class="row">\n'
+        password_gate = f"""<div id="report-password-gate">
+<div class="mb-3">
+<label for="report-password" class="form-label">Mot de passe</label>
+<input type="password" id="report-password" class="form-control">
+<p id="report-password-error" class="text-danger mt-2 d-none">Mot de passe incorrect.</p>
+</div>
+<button type="button" class="btn btn-primary mb-4" id="report-password-submit">Accéder aux rapports</button>
+</div>
+<script>
+function checkReportPassword() {{
+  if (document.getElementById("report-password").value === "{REPORT_PASSWORD}") {{
+    document.getElementById("report-password-gate").hidden = true;
+    document.getElementById("report-list").hidden = false;
+  }} else {{
+    document.getElementById("report-password-error").classList.remove("d-none");
+  }}
+}}
+document.getElementById("report-password-submit").addEventListener("click", checkReportPassword);
+document.getElementById("report-password").addEventListener("keydown", function (event) {{
+  if (event.key === "Enter") checkReportPassword();
+}});
+</script>
+"""
+
+        report_listing = '<div id="report-list" hidden>\n<div class="row">\n'
         for year, df_year in sorted(df.groupby("year"), reverse=True):
             report_listing += (
                 '<div class="col-md-6 col-lg-4 mb-4">\n'
@@ -205,8 +232,8 @@ template: page
                 )
             report_listing += "</ul>\n</div>\n</div>\n</div>\n"  # Close column div
 
-        report_listing += "</div>\n"  # Close row div
-        f.write(metadata + title + report_listing)
+        report_listing += "</div>\n</div>\n"  # Close row and hidden list div
+        f.write(metadata + title + password_gate + report_listing)
 
 
 class MissingServiceAccount(Warning):
