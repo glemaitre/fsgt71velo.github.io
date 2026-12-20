@@ -29,9 +29,15 @@
                             </p>
                             <div class="row">
                                 <div class="col-md-6 mb-2">
+                                    {% if BUILD_TIME.year == 2027 and BUILD_TIME.month == 1 %}
+                                    <button class="btn btn-secondary w-100" disabled>
+                                        <i class="fas fa-file-alt"></i> Déclaration coureurs extérieurs — ouverture le 1er février 2027
+                                    </button>
+                                    {% else %}
                                     <a href="https://forms.gle/uy5VccS3JWEVtqGC8" target="_blank" class="btn btn-primary w-100">
                                         <i class="fas fa-file-alt"></i> Déclaration coureurs extérieurs
                                     </a>
+                                    {% endif %}
                                 </div>
                             </div>
                             <p>

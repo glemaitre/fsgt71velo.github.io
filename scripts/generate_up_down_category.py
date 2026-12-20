@@ -15,6 +15,7 @@ SCOPES = [
 ]
 SHEET_ID = "166fwY5sN_MFPDloIjEKg1aR7ZW72kKc9"
 SHEET_NAME = "Licenciés FSGT"
+SEASON_YEAR = 2027
 
 category_mapping = {
     "1": 1,
@@ -34,8 +35,8 @@ def _filter_licences(df_licences):
     df_licences = df_licences.copy().dropna(subset=["Nom"])
     # filter licences validated and with an affected category
     mask_date_licence = df_licences["Date"].notna()
-    mask_category_2026 = df_licences[2026].notna()
-    df_licences = df_licences[mask_date_licence & mask_category_2026]
+    mask_category_season = df_licences[SEASON_YEAR].notna()
+    df_licences = df_licences[mask_date_licence & mask_category_season]
     mask_up_down_category = df_licences["M/D"].notna()
     df_licences = df_licences[mask_up_down_category]
     return df_licences
@@ -121,9 +122,9 @@ def generate_html_table(df_licences):
 
     for _, row in df_licences.iterrows():
         try:
-            category_original = str(int(row[2026]))
+            category_original = str(int(row[SEASON_YEAR]))
         except ValueError:
-            category_original = str(row[2026])
+            category_original = str(row[SEASON_YEAR])
 
         try:
             category_new = str(int(row["M/D"]))
@@ -198,7 +199,7 @@ def generate_markdown_webpage(filename, service_account_info):
 
     with open(filename, "w") as f:
         metadata = f"""---
-title: Listing des montées et descentes de catégorie {pd.Timestamp.today().year}
+title: Listing des montées et descentes de catégorie {SEASON_YEAR}
 url: up_down_category/index.html
 save_as: up_down_category/index.html
 template: page
@@ -206,7 +207,7 @@ template: page
 """
         title = (
             '## <i class="fas fa-id-card fas-title"></i> Listing des changements de '
-            f'catégorie {pd.Timestamp.today().year}\n\n<div class="h2-spacer"></div>\n\n'
+            f'catégorie {SEASON_YEAR}\n\n<div class="h2-spacer"></div>\n\n'
         )
 
         # Generate single table

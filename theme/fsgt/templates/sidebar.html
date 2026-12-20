@@ -96,8 +96,15 @@
                 <ul class="list-unstyled fw-normal pb-2 small collapse" id="forms-collapse">
                     <li><a href="https://forms.gle/KExLor2UcJEHfrLv8" target="_blank" class="bd-links-link d-inline-block rounded">Déclaration double licence</a>
                     </li>
-                    <li><a href="https://forms.gle/n3Au41KcNnUgqrhS6" target="_blank" class="bd-links-link d-inline-block rounded">Enregistrement des coureurs
-                            extérieurs</a></li>
+                    <li>
+                        {% if BUILD_TIME.year == 2027 and BUILD_TIME.month == 1 %}
+                        <span class="bd-links-link d-inline-block rounded text-muted">Enregistrement des coureurs
+                            extérieurs — ouverture le 1er février 2027</span>
+                        {% else %}
+                        <a href="https://forms.gle/n3Au41KcNnUgqrhS6" target="_blank" class="bd-links-link d-inline-block rounded">Enregistrement des coureurs
+                            extérieurs</a>
+                        {% endif %}
+                    </li>
                 </ul>
             </li>
 
