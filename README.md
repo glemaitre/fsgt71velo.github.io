@@ -51,6 +51,13 @@ bureau » à partir de l'onglet `Sheet1` du Google Sheet suivant :
 
 https://docs.google.com/spreadsheets/d/1raoiEaU0tU8_QroHCG7XaTXaW6qSLeDM1OwKpQt4cg0/edit?usp=sharing
 
+### Génération de la page du bureau du comité
+
+Le script `scripts/generate_comite_bureau.py` génère la page « Constitution du
+bureau » du comité à partir de l'onglet `Sheet1` du Google Sheet suivant :
+
+https://docs.google.com/spreadsheets/d/1LoQLy_Xi4PqZASrXuUzaTjHPGvhnIcUkKAKuxvIGcYM/edit?usp=sharing
+
 ### Génération de la page contenant les rapports des commissions
 
 Les rapports des commissions sont stockés dans un dossier Google Drive dédié avec

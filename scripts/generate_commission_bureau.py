@@ -9,6 +9,8 @@ URL_SHEET = (
     f"tq?tqx=out:csv&sheet={SHEET_NAME}"
 )
 SEASON_YEAR = 2027
+TITLE = "Commission Cycliste FSGT 71"
+PAGE_URL = "bureau"
 
 
 def generate_contact_info(row):
@@ -129,13 +131,15 @@ def generate_printable_person_info_html(row):
     return info
 
 
-def generate_printable_bureau_html(df):
+def generate_printable_bureau_html(df, title=TITLE):
     """Create a printable HTML table of the bureau listing.
 
     Parameters
     ----------
     df : pd.DataFrame
         The dataframe containing the bureau data.
+    title : str
+        The organization name displayed in the document.
 
     Returns
     -------
@@ -147,7 +151,7 @@ def generate_printable_bureau_html(df):
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Commission Cycliste FSGT 71</title>
+    <title>%%TITLE%%</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         @page {
@@ -212,7 +216,7 @@ def generate_printable_bureau_html(df):
     </style>
 </head>
 <body>
-    <h1>Commission Cycliste FSGT 71</h1>
+    <h1>%%TITLE%%</h1>
     <table>
         <thead>
             <tr>
@@ -244,32 +248,40 @@ def generate_printable_bureau_html(df):
 </body>
 </html>
     """
-    return html
+    return html.replace("%%TITLE%%", title)
 
 
-def generate_markdown_webpage(filename):
+def generate_markdown_webpage(
+    filename, url_sheet=URL_SHEET, title=TITLE, page_url=PAGE_URL
+):
     """Generate the markdown webpage for the bureau listing.
 
     Parameters
     ----------
     filename : str
         The filename to write the markdown webpage to.
+    url_sheet : str
+        The CSV URL of the Google Sheet containing the bureau data.
+    title : str
+        The organization name displayed on the page.
+    page_url : str
+        The URL path of the generated page.
 
     Returns
     -------
     str
         The markdown content for the webpage.
     """
-    df = pd.read_csv(URL_SHEET)
+    df = pd.read_csv(url_sheet)
 
     metadata = f"""---
-title: Commission Cycliste FSGT 71
-url: bureau/index.html
-save_as: bureau/index.html
+title: {title}
+url: {page_url}/index.html
+save_as: {page_url}/index.html
 template: page
 ---
 
-## <i class="fas fa-users fas-title"></i> Commission Cycliste FSGT 71 {SEASON_YEAR}
+## <i class="fas fa-users fas-title"></i> {title} {SEASON_YEAR}
 
 <div class="h2-spacer"></div>
 
@@ -278,15 +290,25 @@ template: page
     return metadata + table, df
 
 
-if __name__ == "__main__":
-    markdown_content, df = generate_markdown_webpage("content/pages/bureau.md")
-
-    # Write the markdown file
-    with open("content/pages/bureau.md", "w") as f:
+def generate_bureau_page(filename, printable_filename, url_sheet, title, page_url):
+    """Generate the Markdown page and printable version of a bureau."""
+    markdown_content, df = generate_markdown_webpage(
+        filename, url_sheet=url_sheet, title=title, page_url=page_url
+    )
+    with open(filename, "w", encoding="utf-8") as f:
         f.write(markdown_content)
 
-    # Generate and write the printable HTML version
-    html_content = generate_printable_bureau_html(df)
+    html_content = generate_printable_bureau_html(df, title=title)
     os.makedirs("scratch", exist_ok=True)
-    with open("scratch/bureau_printable.html", "w", encoding="utf-8") as f:
+    with open(printable_filename, "w", encoding="utf-8") as f:
         f.write(html_content)
+
+
+if __name__ == "__main__":
+    generate_bureau_page(
+        "content/pages/bureau.md",
+        "scratch/bureau_printable.html",
+        URL_SHEET,
+        TITLE,
+        PAGE_URL,
+    )
