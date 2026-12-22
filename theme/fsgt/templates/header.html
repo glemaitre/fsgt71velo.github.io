@@ -45,10 +45,20 @@
                         <li><hr class="dropdown-divider"></li>
                         <li><h6 class="dropdown-header">Gestion des licences</h6></li>
                         <li><a class="dropdown-item" href="{{ SITEURL }}/licences_fsgt/index.html"><i class="fas fa-list me-1"></i>Licenciés FSGT71</a></li>
+                        {% if FORMS_CLOSED %}
+                        <li><span class="dropdown-item dropdown-item-disabled"><i class="fas fa-list me-1"></i>Listings disponibles le {{ FORMS_REOPEN_LABEL }}</span></li>
+                        {% else %}
                         <li><a class="dropdown-item" href="{{ SITEURL }}/external_riders/index.html"><i class="fas fa-list me-1"></i>Licenciés extérieurs</a></li>
+                        <li><a class="dropdown-item" href="{{ SITEURL }}/double_licences/index.html"><i class="fas fa-list me-1"></i>Doubles licences</a></li>
+                        {% endif %}
                         <li><hr class="dropdown-divider"></li>
                         <li><h6 class="dropdown-header">Formulaires</h6></li>
-                        <li><a class="dropdown-item" href="https://forms.gle/uy5VccS3JWEVtqGC8" target="_blank"><i class="fas fa-file-alt me-1"></i>Enregistrement coureurs extérieurs</a></li>
+                        {% if FORMS_CLOSED %}
+                        <li><span class="dropdown-item dropdown-item-disabled"><i class="fas fa-file-alt me-1"></i>Ouverture des inscriptions le {{ FORMS_REOPEN_LABEL }}</span></li>
+                        {% else %}
+                        <li><a class="dropdown-item" href="https://forms.gle/cKDRUGpAPGxvf7uUA" target="_blank"><i class="fas fa-file-alt me-1"></i>Enregistrement coureurs extérieurs</a></li>
+                        <li><a class="dropdown-item" href="https://forms.gle/Vqbzt1cApStGu4rz5" target="_blank"><i class="fas fa-file-alt me-1"></i>Déclaration double licence</a></li>
+                        {% endif %}
                     </ul>
                 </li>
 

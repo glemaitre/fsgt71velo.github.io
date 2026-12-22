@@ -60,3 +60,6 @@ MARKDOWN = {
 }
 
 BUILD_TIME = datetime.now(tz=ZoneInfo(TIMEZONE))
+FORMS_REOPEN_AT = datetime.fromisoformat("2027-02-01T00:00:00+01:00")
+FORMS_REOPEN_LABEL = "1er février 2027 à 00:00"
+FORMS_CLOSED = BUILD_TIME < FORMS_REOPEN_AT
