@@ -44,6 +44,13 @@ Google Sheet suivant :
 
 https://docs.google.com/spreadsheets/d/1ocHqS1lCjGVwKTd_ES_L06eOFDN90Jd_Kap3OtZhgVM/edit?gid=0#gid=0
 
+### Génération de la page du bureau
+
+Le script `scripts/generate_commission_bureau.py` génère la page « Constitution du
+bureau » à partir de l'onglet `Sheet1` du Google Sheet suivant :
+
+https://docs.google.com/spreadsheets/d/1raoiEaU0tU8_QroHCG7XaTXaW6qSLeDM1OwKpQt4cg0/edit?usp=sharing
+
 ### Génération de la page contenant les rapports des commissions
 
 Les rapports des commissions sont stockés dans un dossier Google Drive dédié avec
