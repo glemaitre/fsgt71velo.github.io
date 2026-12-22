@@ -19,8 +19,9 @@ MONTH_TRANSLATION = {
     "December": "Décembre",
 }
 
-# Calendar from 2025 to 2020
+# Calendars from 2026 to 2020
 SHEETS_ID = {
+    "2026": "1Nrau-4Qwbp91pQ8fSi7HCf-OsL67-b2JcKIvnimh2F8",
     "2025": "1SO2i9TXqQL9wSFTjE-GLRONtXmXfvcQ5kYckTm6fY4M",
     "2024": "14m1CGSv-_TaQXwQWf-8foIShbc5NdhMppZ8pOD513qY",
     "2023": "1pY9Xb3aYTNTPrzxhAsI43nQceGJYNYdCpqr1oINb2-g",
@@ -62,7 +63,10 @@ def generate_html_table(df_calendar):
             "</tr></thead><tbody></tbody></table>"
         )
 
+    # Keep same-month results from different years separate and chronological.
+    df_calendar["Year"] = df_calendar["Date"].dt.year
     df_calendar["Month"] = df_calendar["Date"].dt.month_name().map(MONTH_TRANSLATION)
+    df_calendar = df_calendar.sort_values("Date")
 
     html_table = (
         '<table class="table" id="calendarTable"><thead><tr>'
@@ -74,17 +78,17 @@ def generate_html_table(df_calendar):
     )
 
     # Only process months that have races with results
-    for month, df_month in df_calendar.groupby("Month", sort=False):
+    for (year, month), df_month in df_calendar.groupby(["Year", "Month"], sort=False):
         if len(df_month) > 0:
             # This check is technically redundant now but kept for clarity
             html_table += (
                 f"<tr><td colspan='4' class='text-center'>"
-                f"<strong>{month.upper()}</strong>"
+                f"<strong>{month.upper()} {year}</strong>"
                 "</td></tr>"
             )
             for _, row in df_month.iterrows():
                 html_table += "<tr>"
-                html_table += f"<td>{row['Date'].strftime('%a %d %b').title()}</td>"
+                html_table += f"<td>{row['Date'].strftime('%a %d %b %Y').title()}</td>"
                 html_table += f"<td>{row['Course']}</td>"
                 html_table += f"<td>{row['Club'] if pd.notna(row['Club']) else ''}</td>"
 

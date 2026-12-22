@@ -35,8 +35,9 @@ COLOR_DURATION_RACE = {
     "Journée complète": "race-type-journee-complete",
 }
 
-SHEET_ID = "1Nrau-4Qwbp91pQ8fSi7HCf-OsL67-b2JcKIvnimh2F8"
+SHEET_ID = "1YNkcbR3YMwbw6H-GO43PByu7q8AEeY7uTPXEH2FwmYM"
 SHEET_CALENDAR = "calendar"
+SEASON_YEAR = 2027
 URL_CALENDAR = (
     f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/"
     f"tq?tqx=out:csv&sheet={SHEET_CALENDAR}"
@@ -58,7 +59,7 @@ def generate_html_table(df_calendar):
     """
     # The `locale` in `month_name` cannot be set when using the GitHub Actions runner
     # So we manually translate the month names. Group by year and month for dates
-    # that can span into the next year (e.g. 2026 calendar with a few 2027 dates).
+    # that can span into the next year (e.g. 2027 calendar with a few 2028 dates).
     # Sort by Date so that groupby(..., sort=False) iterates in chronological order
     # (January, February, ... December, then next year); sort=True would order
     # by month name alphabetically (e.g. Août before Janvier).
@@ -138,7 +139,7 @@ template: page
 """
         title = (
             f'## <i class="fas fa-calendar-alt fas-title"></i> Calendrier des événements '
-            f'{pd.Timestamp.today().year}\n\n<div class="h2-spacer"></div>\n\n'
+            f'{SEASON_YEAR}\n\n<div class="h2-spacer"></div>\n\n'
         )
 
         # Search bar, print and download buttons on same row.

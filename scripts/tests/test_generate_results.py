@@ -15,7 +15,7 @@ from ..generate_results import (
 
 def test_calendar_google_sheet():
     """Check that the id, sheet, and URL are correct."""
-    assert SHEET_ID == "1Nrau-4Qwbp91pQ8fSi7HCf-OsL67-b2JcKIvnimh2F8"
+    assert SHEET_ID == "1YNkcbR3YMwbw6H-GO43PByu7q8AEeY7uTPXEH2FwmYM"
     assert SHEET_CALENDAR == "calendar"
     assert URL_CALENDAR == (
         f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/"

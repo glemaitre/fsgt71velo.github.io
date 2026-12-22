@@ -14,6 +14,7 @@ SCOPES = [
 ]
 SHEET_ID = "19C5tMDiFtOLSEmzPYmt6v91yJC4NejoE"
 SHEET_NAME = "Feuil1"
+SEASON_YEAR = 2027
 
 
 def generate_html_table(df_licences):
@@ -112,8 +113,8 @@ def generate_markdown_webpage(filename, service_account_info):
 
     df_licences = pd.read_excel(file_handle, sheet_name=SHEET_NAME, usecols="A:I")
     with open(filename, "w") as f:
-        metadata = """---
-title: Listing coureurs FSGT 2025
+        metadata = f"""---
+title: Listing coureurs FSGT {SEASON_YEAR}
 url: double_licences/index.html
 save_as: double_licences/index.html
 template: page
@@ -122,7 +123,7 @@ template: page
 
         title = (
             '## <i class="fas fa-id-card fas-title"></i> Listing des coureurs double '
-            'licenciés 2025\n\n<div class="h2-spacer"></div>\n\n'
+            f'licenciés {SEASON_YEAR}\n\n<div class="h2-spacer"></div>\n\n'
         )
 
         # Search bar

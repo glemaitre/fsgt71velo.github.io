@@ -8,6 +8,7 @@ URL_SHEET = (
     f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/"
     f"tq?tqx=out:csv&sheet={SHEET_NAME}"
 )
+SEASON_YEAR = 2027
 
 
 def generate_contact_info(row):
@@ -268,7 +269,7 @@ save_as: bureau/index.html
 template: page
 ---
 
-## <i class="fas fa-users fas-title"></i> Commission Cycliste FSGT 71 {pd.Timestamp.today().year}
+## <i class="fas fa-users fas-title"></i> Commission Cycliste FSGT 71 {SEASON_YEAR}
 
 <div class="h2-spacer"></div>
 
