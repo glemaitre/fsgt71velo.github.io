@@ -76,12 +76,19 @@ et en cliquant sur le bouton "Run workflow" comme montré ci-dessous :
 Lors de la transition vers une nouvelle saison, certaines modifications doivent être
 effectuées pour maintenir le site web à jour :
 
-### Archivage des résultats et mise à du calendrier
+### Archivage des résultats et mise à jour du calendrier
 
-- **Mise à jour des résultats archivés** : Le script
-  `scripts/generate_archive_results.py` a été modifié pour ajouter l'identifiant du
-  calendrier de l'année précédente dans le dictionnaire `SHEETS_ID`. Cela permet de
-  générer automatiquement les pages de résultats pour les années précédentes.
+- **Définition de la saison affichée** : mettre à jour `SEASON_YEAR` dans les scripts
+  concernés. Une valeur explicite est nécessaire lorsqu'une saison est publiée avant
+  le 1er janvier ; l'année civile courante ne doit pas être utilisée pour les titres.
+
+- **Mise à jour des résultats archivés** : ajouter l'identifiant du calendrier de
+  l'année précédente dans le dictionnaire `SHEETS_ID` de
+  `scripts/generate_archive_results.py`. Cela permet de générer automatiquement les
+  pages de résultats pour les années précédentes.
+
+- **Mise à jour du menu des archives** : ajouter l'année précédente à la boucle dans
+  `theme/fsgt/templates/header.html`.
 
 - **Création du nouveau calendrier** : Il est nécessaire de créer un nouveau dossier
   "20xx" dans le dossier "Calendriers" sur Google Drive et d'y copier le calendrier de

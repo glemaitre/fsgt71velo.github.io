@@ -19,8 +19,9 @@ MONTH_TRANSLATION = {
     "December": "Décembre",
 }
 
-SHEET_ID = "1Nrau-4Qwbp91pQ8fSi7HCf-OsL67-b2JcKIvnimh2F8"
+SHEET_ID = "1YNkcbR3YMwbw6H-GO43PByu7q8AEeY7uTPXEH2FwmYM"
 SHEET_CALENDAR = "calendar"
+SEASON_YEAR = 2027
 URL_CALENDAR = (
     f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/"
     f"tq?tqx=out:csv&sheet={SHEET_CALENDAR}"
@@ -52,7 +53,7 @@ def generate_html_table(df_calendar):
             "</tr></thead><tbody></tbody></table>"
         )
 
-    # Group by year and month so results spanning two years (e.g. 2026 + early 2027)
+    # Group by year and month so results spanning two years (e.g. 2027 + early 2028)
     # are shown in chronological order with correct section headers.
     # Sort by Date so that groupby(..., sort=False) iterates in chronological order
     # (January, February, ... December); sort=True would order by month name alphabetically.
@@ -122,7 +123,7 @@ template: page
 """
         title = (
             f'## <i class="fas fa-trophy fas-title"></i> Résultats des courses '
-            f'{pd.Timestamp.today().year}\n\n<div class="h2-spacer"></div>\n\n'
+            f'{SEASON_YEAR}\n\n<div class="h2-spacer"></div>\n\n'
         )
 
         # Search bar
