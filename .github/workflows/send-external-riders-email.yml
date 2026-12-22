@@ -21,7 +21,21 @@ jobs:
         with:
           pixi-version: v0.59.0
           frozen: true
+      - name: Check form reopening date
+        id: forms
+        run: |
+          python3 - <<'PY'
+          import os
+          from datetime import datetime, timezone
+
+          # 1 February 2027 at 00:00 in Europe/Paris.
+          reopen_at = datetime.fromisoformat("2027-01-31T23:00:00+00:00")
+          is_open = datetime.now(timezone.utc) >= reopen_at
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"open={str(is_open).lower()}", file=output)
+          PY
       - name: Generate listing and send email
+        if: steps.forms.outputs.open == 'true'
         run: pixi run send_email_update_external_riders
         env:
           GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}

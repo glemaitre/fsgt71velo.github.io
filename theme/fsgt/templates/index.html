@@ -24,16 +24,27 @@
                             <p>
                                 Pour les coureurs extérieurs aux départements ou ayant plusieurs licences, la participation est conditionnée à une déclaration préalable pour pouvoir affecter la catégorie de valeur adéquate.
                             </p>
+                            {% if FORMS_CLOSED %}
+                            <div class="alert alert-info" role="alert">
+                                <i class="fas fa-info-circle"></i> Les inscriptions ouvriront le <strong>{{ FORMS_REOPEN_LABEL }}</strong>.
+                            </div>
+                            {% else %}
                             <p>
                                 Pour ce faire, vous trouverez ci-joints les liens des <strong>formulaires</strong> à remplir :
                             </p>
                             <div class="row">
                                 <div class="col-md-6 mb-2">
-                                    <a href="https://forms.gle/uy5VccS3JWEVtqGC8" target="_blank" class="btn btn-primary w-100">
+                                    <a href="https://forms.gle/cKDRUGpAPGxvf7uUA" target="_blank" class="btn btn-primary w-100">
                                         <i class="fas fa-file-alt"></i> Déclaration coureurs extérieurs
                                     </a>
                                 </div>
+                                <div class="col-md-6 mb-2">
+                                    <a href="https://forms.gle/Vqbzt1cApStGu4rz5" target="_blank" class="btn btn-primary w-100">
+                                        <i class="fas fa-file-alt"></i> Déclaration double licence
+                                    </a>
+                                </div>
                             </div>
+                            {% endif %}
                             <p>
                                 Les demandes traitées sont consolidées dans les listings suivants :
                             </p>
@@ -43,12 +54,24 @@
                                         <i class="fas fa-file-alt"></i> Licenciés FSGT71 validés
                                     </a>
                                 </div>
+                                {% if not FORMS_CLOSED %}
                                 <div class="col-md-6 mb-2">
                                     <a href="{{ SITEURL }}/external_riders/index.html" class="btn btn-primary w-100">
                                         <i class="fas fa-list"></i> Licenciés extérieurs FSGT71 validés
                                     </a>
                                 </div>
+                                <div class="col-md-6 mb-2">
+                                    <a href="{{ SITEURL }}/double_licences/index.html" class="btn btn-primary w-100">
+                                        <i class="fas fa-list"></i> Doubles licences validées
+                                    </a>
+                                </div>
+                                {% endif %}
                             </div>
+                            {% if FORMS_CLOSED %}
+                            <p class="text-muted">
+                                Les listings des coureurs extérieurs et des doubles licences seront visibles à la réouverture.
+                            </p>
+                            {% endif %}
                             <p>
                                 Retrouvez également le <strong>calendrier</strong> des courses et les <strong>résultats</strong> :
                             </p>

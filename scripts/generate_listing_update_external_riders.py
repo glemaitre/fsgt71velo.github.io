@@ -10,7 +10,7 @@ from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
-SPREADSHEET_ID = "1ivuOHANNwXxdDIEnwhiab7scMuhXydEBjLNPKwdLwD8"
+SPREADSHEET_ID = "1cF8IYIk-mIXlNBc7F180FWEALS0aFkYhOgR-CpyjtvM"
 RANGE_NAME = "Form Responses 1!A:AN"
 
 template_rider_info_txt = """

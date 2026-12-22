@@ -6,7 +6,7 @@ import pandas as pd
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
-SHEET_ID = "1exG0zBN-ls-fgxrmrVX4afz3WjQAsdmp5hY0CtTQb9g"
+SHEET_ID = "1_491pSaOn0nYtVk33RRR1lgT8nZ4AWVcGQbJTzNthxY"
 SHEET_NAME = "Feuille 1"
 URL_CALENDAR = (
     f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/"
@@ -14,6 +14,13 @@ URL_CALENDAR = (
 )
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+FORMS_REOPEN_AT = pd.Timestamp("2027-02-01T00:00:00+01:00")
+FORMS_REOPEN_LABEL = "1er février 2027 à 00:00"
+
+
+def forms_closed(today):
+    """Return whether registrations are closed at the given time."""
+    return today < FORMS_REOPEN_AT
 
 
 def generate_html_table(df_licences):
@@ -91,6 +98,24 @@ def generate_markdown_webpage(filename, service_account_info):
     service_account_info : dict
         Google service account credentials information.
     """
+    if forms_closed(pd.Timestamp.today(tz="Europe/Paris")):
+        with open(filename, "w") as f:
+            f.write(f"""---
+title: Listing coureurs extérieurs — inscriptions fermées
+url: external_riders/index.html
+save_as: external_riders/index.html
+template: page
+---
+
+## <i class="fas fa-id-card fas-title"></i> Listing des coureurs extérieurs
+
+<div class="alert alert-info" role="alert">
+<i class="fas fa-info-circle"></i> Ce listing sera publié à la réouverture des inscriptions,
+le <strong>{FORMS_REOPEN_LABEL}</strong>.
+</div>
+""")
+        return
+
     credentials = Credentials.from_service_account_info(
         service_account_info, scopes=SCOPES
     )

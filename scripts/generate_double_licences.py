@@ -12,9 +12,16 @@ SCOPES = [
     "https://www.googleapis.com/auth/drive.readonly",
     "https://www.googleapis.com/auth/spreadsheets.readonly",
 ]
-SHEET_ID = "19C5tMDiFtOLSEmzPYmt6v91yJC4NejoE"
+SHEET_ID = "1U5rwxCDPlPAxHxXWh3soIb2nEYP4GFsF"
 SHEET_NAME = "Feuil1"
 SEASON_YEAR = 2027
+FORMS_REOPEN_AT = pd.Timestamp("2027-02-01T00:00:00+01:00")
+FORMS_REOPEN_LABEL = "1er février 2027 à 00:00"
+
+
+def forms_closed(today):
+    """Return whether registrations are closed at the given time."""
+    return today < FORMS_REOPEN_AT
 
 
 def generate_html_table(df_licences):
@@ -96,6 +103,23 @@ def generate_markdown_webpage(filename, service_account_info):
     service_account_info : dict
         Google service account credentials information.
     """
+    if forms_closed(pd.Timestamp.today(tz="Europe/Paris")):
+        with open(filename, "w") as f:
+            f.write(f"""---
+title: Listing double licences — inscriptions fermées
+url: double_licences/index.html
+save_as: double_licences/index.html
+template: page
+---
+
+## <i class="fas fa-id-card fas-title"></i> Listing des coureurs double licenciés {SEASON_YEAR}
+
+<div class="alert alert-info" role="alert">
+<i class="fas fa-info-circle"></i> Ce listing sera publié à la réouverture des inscriptions,
+le <strong>{FORMS_REOPEN_LABEL}</strong>.
+</div>
+""")
+        return
 
     credentials = Credentials.from_service_account_info(
         service_account_info, scopes=SCOPES
