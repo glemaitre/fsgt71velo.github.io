@@ -2,17 +2,21 @@ from .. import (
     generate_calendar,
     generate_commission_bureau,
     generate_double_licences,
+    generate_licences,
     generate_results,
+    generate_up_down_category,
 )
 
 
 def test_season_year_is_explicit():
-    """Check that season-independent pages use the explicit 2027 season."""
+    """Check that generated pages use the explicit 2027 season."""
     assert {
         generate_calendar.SEASON_YEAR,
         generate_results.SEASON_YEAR,
         generate_double_licences.SEASON_YEAR,
         generate_commission_bureau.SEASON_YEAR,
+        generate_licences.SEASON_YEAR,
+        generate_up_down_category.SEASON_YEAR,
     } == {2027}
 
 

@@ -26,6 +26,8 @@ jobs:
           frozen: true
       - name: run tests
         run: pixi run tests
+        env:
+          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
       - name: trigger a build
         run: pixi run build
         env:
