@@ -21,7 +21,7 @@ from ..generate_club_listing import (
 )
 def test_calendar_google_sheet(sheet_id, sheet_name, url, expected_sheet_name):
     """Check that the id, sheet, and URL are correct."""
-    assert sheet_id == "119yxSJ-GrGMWzlg1pS57MaD7dzNkqNUQHcAyO0GMt0I"
+    assert sheet_id == "1HqYNW62wHPtdMSy5n2y0-3084mcFpF1GOsedZd2NJaY"
     assert sheet_name == expected_sheet_name
     assert url == (
         f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/"
