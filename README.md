@@ -39,10 +39,10 @@ https://docs.google.com/spreadsheets/d/1SO2i9TXqQL9wSFTjE-GLRONtXmXfvcQ5kYckTm6f
 
 ### Génération de la liste des clubs
 
-Le script `scripts/generate_clubs.py` génère la page de la liste des clubs basée sur le
-Google Sheet suivant :
+Le script `scripts/generate_club_listing.py` génère la page de la liste des clubs basée
+sur le Google Sheet suivant :
 
-https://docs.google.com/spreadsheets/d/1ocHqS1lCjGVwKTd_ES_L06eOFDN90Jd_Kap3OtZhgVM/edit?gid=0#gid=0
+https://docs.google.com/spreadsheets/d/1HqYNW62wHPtdMSy5n2y0-3084mcFpF1GOsedZd2NJaY/edit?usp=sharing
 
 ### Génération de la page contenant les rapports des commissions
 
