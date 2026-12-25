@@ -44,13 +44,15 @@ URL_CALENDAR = (
 )
 
 
-def generate_html_table(df_calendar):
+def generate_html_table(df_calendar, include_results=False):
     """Generate the HTML table for the calendar.
 
     Parameters
     ----------
     df_calendar : pd.DataFrame
         The dataframe containing the calendar data.
+    include_results : bool
+        Whether to add a column containing the result links.
 
     Returns
     -------
@@ -66,19 +68,22 @@ def generate_html_table(df_calendar):
     df_calendar["Year"] = df_calendar["Date"].dt.year
     df_calendar["Month"] = df_calendar["Date"].dt.month_name().map(MONTH_TRANSLATION)
     df_calendar = df_calendar.sort_values("Date")
+    column_count = 5 if include_results else 4
     html_table = (
         '<table class="table" id="calendarTable"><thead><tr>'
         '<th class="text-center">Dates</th>'
         '<th class="text-center">Courses</th>'
         '<th class="text-center">Catégories</th>'
         '<th class="text-center">Club</th>'
-        "</tr></thead>"
-        "<tbody>"
     )
+    if include_results:
+        html_table += '<th class="text-center">Résultats</th>'
+    html_table += "</tr></thead><tbody>"
     for (year, month), df_month in df_calendar.groupby(["Year", "Month"], sort=False):
         html_table += (
             f"<tr>"
-            f'<td colspan="4" class="text-center"><strong>{month.upper()} {year}</strong></td>'
+            f'<td colspan="{column_count}" class="text-center">'
+            f"<strong>{month.upper()} {year}</strong></td>"
             "</tr>"
         )
         for _, row in df_month.iterrows():
@@ -97,7 +102,7 @@ def generate_html_table(df_calendar):
                 course_content = (
                     f'<a href="{row["Affiche"]}" target="_blank">{course_content}</a>'
                 )
-            if pd.notna(row["Annulé"]):
+            if pd.notna(row.get("Annulé")):
                 course_content = f"<strong>ANNULÉ : </strong><s>{course_content}</s>"
             html_table += (
                 f"<td class='text-center {class_td_type_of_race}'>{course_content}</td>"
@@ -115,32 +120,71 @@ def generate_html_table(df_calendar):
             )
             club = row["Club"] if pd.notna(row["Club"]) else ""
             html_table += f"<td class='text-center'>{club}</td>"
+            if include_results:
+                results = []
+                if pd.notna(row.get("Résultats TC")):
+                    results.append(
+                        f'<a href="{row["Résultats TC"]}" target="_blank" '
+                        f'class="btn btn-sm btn-outline-primary mb-1 mb-md-0 me-md-2">'
+                        f'<i class="fas fa-file-alt me-1"></i>Toutes catégories</a>'
+                    )
+                if pd.notna(row.get("Résultats école")):
+                    results.append(
+                        f'<a href="{row["Résultats école"]}" target="_blank" '
+                        f'class="btn btn-sm btn-outline-primary">'
+                        f'<i class="fas fa-child me-1"></i>Écoles de vélo</a>'
+                    )
+                html_table += (
+                    "<td class='text-center'><div class='d-flex flex-column flex-md-row'>"
+                    f'{" ".join(results)}</div></td>'
+                )
             html_table += "</tr>"
     html_table += "</tbody></table>"
     return html_table
 
 
-def generate_markdown_webpage(filename):
-    """Generate the markdown webpage for the calendar.
+def generate_markdown_webpage(
+    filename,
+    url_calendar=URL_CALENDAR,
+    page_title="Calendrier des événements FSGT 71",
+    page_url="calendrier/index.html",
+    heading=None,
+    include_results=False,
+    pdf_filename="calendrier-fsgt71.pdf",
+):
+    """Generate a calendar webpage, optionally including result links.
 
     Parameters
     ----------
-    filename: str
+    filename : str
         The filename to write the markdown webpage to.
+    url_calendar : str
+        The CSV URL of the calendar spreadsheet.
+    page_title : str
+        The HTML page title.
+    page_url : str
+        The output URL of the page.
+    heading : str
+        The visible page heading. Defaults to the current season calendar.
+    include_results : bool
+        Whether to add a column containing the result links.
+    pdf_filename : str
+        The filename used by the PDF download button.
     """
+    if heading is None:
+        heading = f"Calendrier des événements {SEASON_YEAR}"
+    column_count = 5 if include_results else 4
+
     with open(filename, "w") as f:
-        metadata = """---
-title: Calendrier des événements FSGT 71
-url: calendrier/index.html
-save_as: calendrier/index.html
+        metadata = f"""---
+title: {page_title}
+url: {page_url}
+save_as: {page_url}
 template: page
 ---
 
 """
-        title = (
-            f'## <i class="fas fa-calendar-alt fas-title"></i> Calendrier des événements '
-            f'{SEASON_YEAR}\n\n<div class="h2-spacer"></div>\n\n'
-        )
+        title = f'## <i class="fas fa-calendar-alt fas-title"></i> {heading}\n\n<div class="h2-spacer"></div>\n\n'
 
         # Search bar, print and download buttons on same row.
         # Print and PDF export use simplified table (black text, white cells) via theme CSS.
@@ -201,20 +245,20 @@ document.addEventListener("DOMContentLoaded", function() {
                         var raw = data.cell.raw;
                         if (raw && raw.getAttribute) {
                             var colSpan = raw.getAttribute("colspan");
-                            if (colSpan && parseInt(colSpan, 10) === 4) {
-                                data.cell.colSpan = 4;
+                            if (colSpan && parseInt(colSpan, 10) === %%COLUMN_COUNT%%) {
+                                data.cell.colSpan = %%COLUMN_COUNT%%;
                                 data.cell.styles.halign = "center";
                                 return;
                             }
                         }
                         var cellText = typeof data.cell.text === "string" ? data.cell.text : (Array.isArray(data.cell.text) ? (data.cell.text[0] || "") : "");
                         if (data.section === "body" && data.column.index === 0 && cellText && /^[A-ZÉÈÊËÀÂÄÔÛÙÎÏÜÇ]+\s+\d{4}$/.test(String(cellText).trim())) {
-                            data.cell.colSpan = 4;
+                            data.cell.colSpan = %%COLUMN_COUNT%%;
                             data.cell.styles.halign = "center";
                         }
                     }
                 });
-                doc.save("calendrier-fsgt71.pdf");
+                doc.save("%%PDF_FILENAME%%");
             } finally {
                 downloadAction.classList.remove("disabled");
             }
@@ -223,6 +267,9 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 """
+        calendar_table = calendar_table.replace(
+            "%%PDF_FILENAME%%", pdf_filename
+        ).replace("%%COLUMN_COUNT%%", str(column_count))
         # Add legend section
         calendar_table += """<div class="mb-3 d-print-none">
     <button class="btn btn-info w-100" type="button" data-bs-toggle="collapse"
@@ -291,9 +338,11 @@ document.addEventListener("DOMContentLoaded", function() {
     </div>
 </div>
 """
-        df_calendar = pd.read_csv(URL_CALENDAR, dayfirst=True, parse_dates=["Date"])
+        df_calendar = pd.read_csv(url_calendar, dayfirst=True, parse_dates=["Date"])
         calendar_table += '<div class="calendar-pdf-wrapper">'
-        calendar_table += generate_html_table(df_calendar)
+        calendar_table += generate_html_table(
+            df_calendar, include_results=include_results
+        )
         calendar_table += "</div>"
 
         f.write(metadata + title + calendar_table)

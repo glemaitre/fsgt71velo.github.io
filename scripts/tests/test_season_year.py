@@ -23,7 +23,9 @@ def test_season_year_is_explicit():
 def test_calendar_page_uses_season_year(tmp_path, monkeypatch):
     """Check the calendar title without reading the remote calendar."""
     monkeypatch.setattr(generate_calendar.pd, "read_csv", lambda *args, **kwargs: None)
-    monkeypatch.setattr(generate_calendar, "generate_html_table", lambda df: "")
+    monkeypatch.setattr(
+        generate_calendar, "generate_html_table", lambda df, include_results=False: ""
+    )
     output = tmp_path / "calendar.md"
 
     generate_calendar.generate_markdown_webpage(str(output))

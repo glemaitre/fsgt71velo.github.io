@@ -37,6 +37,12 @@ Google Sheet suivant :
 
 https://docs.google.com/spreadsheets/d/1SO2i9TXqQL9wSFTjE-GLRONtXmXfvcQ5kYckTm6fY4M/edit?usp=sharing
 
+### Génération des archives
+
+Le script `scripts/generate_archive_results.py` génère les archives annuelles avec la
+même présentation que le calendrier : tous les événements, les codes couleurs, les
+affiches et les résultats sont réunis dans le même tableau.
+
 ### Génération de la liste des clubs
 
 Le script `scripts/generate_club_listing.py` génère la page de la liste des clubs basée
