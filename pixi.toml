@@ -21,7 +21,7 @@ generate_commission_bureau = { cmd = "python scripts/generate_commission_bureau.
 generate_comite_bureau = { cmd = "python -m scripts.generate_comite_bureau" }
 generate_up_down_category = { cmd = "python scripts/generate_up_down_category.py" }
 generate_category_points = { cmd = "python scripts/generate_category_points.py" }
-generate_archive_results = { cmd = "python scripts/generate_archive_results.py" }
+generate_archive_results = { cmd = "python -m scripts.generate_archive_results" }
 
 # ease some mechanical tasks
 update_external_riders_spreadsheet = { cmd = "python scripts/update_external_riders_spreadsheet.py" }
