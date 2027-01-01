@@ -2,7 +2,6 @@ import pandas as pd
 import pytest
 
 from ..generate_calendar import (
-    CATEGORY_DETAILS_THRESHOLD,
     COLOR_CIRCUIT_LENGTH,
     COLOR_DURATION_RACE,
     COLOR_TYPE_OF_RACE,
@@ -25,20 +24,15 @@ def test_format_category_content():
     assert format_category_content("Masters") == "Masters"
     assert format_category_content("Cadets\nMinimes") == "Cadets<br>Minimes"
     assert format_category_content("<b>Masters</b>") == "&lt;b&gt;Masters&lt;/b&gt;"
-    assert format_category_content("x" * CATEGORY_DETAILS_THRESHOLD) == (
-        "x" * CATEGORY_DETAILS_THRESHOLD
-    )
 
 
-def test_format_category_content_collapses_long_text():
-    """Check that long content is preserved inside expandable details."""
-    text = "1ère course :\n" + "x" * CATEGORY_DETAILS_THRESHOLD
+def test_format_category_content_shows_long_text_directly():
+    """Check that long content remains visible without collapsible elements."""
+    text = "1ère course :\n" + "x" * 100
     content = format_category_content(text)
 
-    assert content.startswith("<details><summary>Détails : </summary><div>")
-    assert content.endswith("</div></details>")
-    assert "1ère course :<br>" in content
-    assert "x" * CATEGORY_DETAILS_THRESHOLD in content
+    assert content == "1ère course :<br>" + "x" * 100
+    assert "<details>" not in content
 
 
 def test_calendar_google_sheet():
