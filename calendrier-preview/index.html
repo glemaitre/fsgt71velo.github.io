@@ -196,29 +196,6 @@
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     var tableEl = document.getElementById("calendarTable");
-
-    function expandCalendarDetails() {
-        var states = [];
-        if (!tableEl) return states;
-        tableEl.querySelectorAll("details").forEach(function(detail) {
-            states.push({ element: detail, open: detail.open });
-            detail.open = true;
-        });
-        return states;
-    }
-
-    function restoreCalendarDetails(states) {
-        states.forEach(function(state) { state.element.open = state.open; });
-    }
-
-    var printDetailStates = [];
-    window.addEventListener("beforeprint", function() {
-        printDetailStates = expandCalendarDetails();
-    });
-    window.addEventListener("afterprint", function() {
-        restoreCalendarDetails(printDetailStates);
-    });
-
     var printAction = document.getElementById("calendarPrintAction");
     if (printAction) printAction.addEventListener("click", function(e) { e.preventDefault(); window.print(); });
 
@@ -227,7 +204,6 @@ document.addEventListener("DOMContentLoaded", function() {
         downloadAction.addEventListener("click", function(e) {
             e.preventDefault();
             downloadAction.classList.add("disabled");
-            var detailStates = expandCalendarDetails();
             try {
                 var JsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
                 if (!JsPDFConstructor) {
@@ -265,7 +241,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 });
                 doc.save("calendrier-fsgt71.pdf");
             } finally {
-                restoreCalendarDetails(detailStates);
                 downloadAction.classList.remove("disabled");
             }
         });
@@ -356,7 +331,7 @@ Souvenir Christian Jeannin et Régis Bernard</td><td class='text-center'>Brevet 
 20h30 - CDOS - Montceau</td><td class='text-center'></td><td class='text-center'></td></tr><tr><td class='text-center'>Sam. 27 Mars 2027</td><td class='text-center race-type-route'>GP Varennes-St-Sauveur</td><td class='text-center'>5/6/G/F+M F - 2/3/4 <br>EV</td><td class='text-center'>AC Varennois</td></tr><tr><td colspan="4" class="text-center"><strong>AVRIL 2027</strong></td></tr><tr><td class='text-center'>Dim. 04 Avril 2027</td><td class='text-center race-type-route'>45ème Prix des artisans et commerçants 
 de St-Martin-en-Bresse 
 1ére manche CSM Challenge 71</td><td class='text-center'>13H30  JEUX EV  13H30 5/6MG/F + MF - 15H COURSE EV 15H45 2/3/4</td><td class='text-center'>Cyclo San Martinois</td></tr><tr><td class='text-center'>Sam. 10 Avril 2027</td><td class='text-center race-type-route'>Prix des commerçants et artisans à CHATENOY EN BRESSE - souvenir Alain Verrien</td><td class='text-center'>5+6/F+MF/2+MG/3+4</td><td class='text-center'>VC Saint Marcel</td></tr><tr><td class='text-center'>Sam. 17 Avril 2027</td><td class='text-center race-type-brevet-et-randonnee'>Brevet Cycliste de Buxy</td><td class='text-center'>BREVET 50 - 80 km</td><td class='text-center'>AC Buxy</td></tr><tr><td class='text-center'>Dim. 18 Avril 2027</td><td class='text-center race-type-brevet-et-randonnee'>Rand'Eau des Flots</td><td class='text-center'>10-15-20km</td><td class='text-center'>AC Verdunoise</td></tr><tr><td class='text-center'>Dim. 18 Avril 2027</td><td class='text-center race-type-route'>Prix de Saint-Eusèbe</td><td class='text-center'>4/5 - 6/M/F+MF - 2/3<br>EV (Jeux + Course)</td><td class='text-center'>Ecuisses VSP</td></tr><tr><td class='text-center'>Ven. 23 Avril 2027</td><td class='text-center race-type-other'>Réunion commission Cycliste
-20h30 - CDOS - Montceau</td><td class='text-center'></td><td class='text-center'></td></tr><tr><td class='text-center'>Dim. 25 Avril 2027</td><td class='text-center race-type-route'>3ème Prix cycliste des Bizots</td><td class='text-center'>MG/6/F + MF - 4/5 - 2/3</td><td class='text-center'>Creusot VS</td></tr><tr><td colspan="4" class="text-center"><strong>MAI 2027</strong></td></tr><tr><td class='text-center'>Sam. 01 Mai 2027</td><td class='text-center race-type-route'>Prix des arrisans et des commercants de Verdun-Ciel</td><td class='text-center'>10h 5/6/F+MF<br>12h EV jeux+ course<br>13h30 4+3/2</td><td class='text-center'>AC Verdunoise</td></tr><tr><td class='text-center'>Sam. 01 Mai 2027</td><td class='text-center race-type-brevet-et-randonnee'>Randonne La Flacéenne</td><td class='text-center'><details><summary>Détails : </summary><div>Randonnée la Flacéenne ( à partir de 7h : 40, 60, 80 et 100km) Marche du Muguet (à partir de 7h : 10, 18km)</div></details></td><td class='text-center'>EC Flacéenne</td></tr><tr><td class='text-center'>Dim. 02 Mai 2027</td><td class='text-center race-type-route'>Prix de Saint-Léger-lés-Paray</td><td class='text-center'></td><td class='text-center'>Paray Cyclisme</td></tr><tr><td class='text-center'>Jeu. 06 Mai 2027</td><td class='text-center race-type-route'>19ème Prix cycliste du Breuil</td><td class='text-center'>MG/6/F + MF - 4/5 - 2/3</td><td class='text-center'>Creusot VS</td></tr><tr><td class='text-center'>Dim. 09 Mai 2027</td><td class='text-center race-type-championship'>Championnat Régional Route FSGT à Génelard</td><td class='text-center'><details><summary>Détails : </summary><div>1 - Cadets/Minimes G+F &amp; Cadettes/Féminines<br>2 - SV/A &amp; SA<br>3 - V/J<br>4 - E &amp; S<br>5 - EV (Route + Cyclocross)</div></details></td><td class='text-center'>ASPTT Chalon</td></tr><tr><td class='text-center'>Sam. 15 Mai 2027</td><td class='text-center race-type-route'>Prix de la municipalité de Baudrières 
+20h30 - CDOS - Montceau</td><td class='text-center'></td><td class='text-center'></td></tr><tr><td class='text-center'>Dim. 25 Avril 2027</td><td class='text-center race-type-route'>3ème Prix cycliste des Bizots</td><td class='text-center'>MG/6/F + MF - 4/5 - 2/3</td><td class='text-center'>Creusot VS</td></tr><tr><td colspan="4" class="text-center"><strong>MAI 2027</strong></td></tr><tr><td class='text-center'>Sam. 01 Mai 2027</td><td class='text-center race-type-route'>Prix des arrisans et des commercants de Verdun-Ciel</td><td class='text-center'>10h 5/6/F+MF<br>12h EV jeux+ course<br>13h30 4+3/2</td><td class='text-center'>AC Verdunoise</td></tr><tr><td class='text-center'>Sam. 01 Mai 2027</td><td class='text-center race-type-brevet-et-randonnee'>Randonne La Flacéenne</td><td class='text-center'>Randonnée la Flacéenne ( à partir de 7h : 40, 60, 80 et 100km) Marche du Muguet (à partir de 7h : 10, 18km)</td><td class='text-center'>EC Flacéenne</td></tr><tr><td class='text-center'>Dim. 02 Mai 2027</td><td class='text-center race-type-route'>Prix de Saint-Léger-lés-Paray</td><td class='text-center'></td><td class='text-center'>Paray Cyclisme</td></tr><tr><td class='text-center'>Jeu. 06 Mai 2027</td><td class='text-center race-type-route'>19ème Prix cycliste du Breuil</td><td class='text-center'>MG/6/F + MF - 4/5 - 2/3</td><td class='text-center'>Creusot VS</td></tr><tr><td class='text-center'>Dim. 09 Mai 2027</td><td class='text-center race-type-championship'>Championnat Régional Route FSGT à Génelard</td><td class='text-center'>1 - Cadets/Minimes G+F &amp; Cadettes/Féminines<br>2 - SV/A &amp; SA<br>3 - V/J<br>4 - E &amp; S<br>5 - EV (Route + Cyclocross)</td><td class='text-center'>ASPTT Chalon</td></tr><tr><td class='text-center'>Sam. 15 Mai 2027</td><td class='text-center race-type-route'>Prix de la municipalité de Baudrières 
 souvenir Bernard Vincent</td><td class='text-center'>5+6/F+MF/2+MG/3+4</td><td class='text-center'>VC Saint Marcel</td></tr><tr><td class='text-center'>Dim. 23 Mai 2027</td><td class='text-center race-type-championship'>Championnat départemental route FSGT
 Bresse-sur-Grosne</td><td class='text-center'> 6/F+M/5 - 4 - 3/2<br>EV (Jeux+Sprint)</td><td class='text-center'>Granges Grupetto</td></tr><tr><td class='text-center'>Ven. 28 Mai 2027</td><td class='text-center race-type-other'>Réunion commission Cycliste
 20h30 - CDOS - Montceau</td><td class='text-center'></td><td class='text-center'></td></tr><tr><td colspan="4" class="text-center"><strong>JUIN 2027</strong></td></tr><tr><td class='text-center'>Sam. 05 Juin 2027</td><td class='text-center race-type-route'>Option Ciel</td><td class='text-center'>Option Ciel</td><td class='text-center'>AC Verdunoise</td></tr><tr><td class='text-center'>Sam. 12 Juin 2027</td><td class='text-center race-type-route'>Prix de Toutenant 
@@ -389,7 +364,7 @@ Championnat Départemental cyclocross</td><td class='text-center'>TFD - TC- NL <
                 © 2027 Comité de la FSGT 71. Tous droits réservés.
             </div>
             <div class="footer-updated">
-                Dernière mise à jour : 01/01/2027 à 21:45
+                Dernière mise à jour : 01/01/2027 à 22:04
             </div>
         </div>
     </div>
