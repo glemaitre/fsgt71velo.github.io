@@ -50,21 +50,13 @@ PREVIEW_URL_CALENDAR = (
 )
 PREVIEW_PAGE_URL = "calendrier-preview/index.html"
 PREVIEW_HEADING = f"Calendrier des événements {SEASON_YEAR} — brouillon"
-CATEGORY_DETAILS_THRESHOLD = 80
 
 
 def format_category_content(value):
-    """Escape category text and collapse long content into expandable details."""
+    """Escape category text and preserve line breaks."""
     if pd.isna(value):
         return ""
-
-    text = str(value)
-    content = escape(text).replace("\n", "<br>")
-    if len(text) > CATEGORY_DETAILS_THRESHOLD:
-        return (
-            "<details><summary>Détails : </summary>" f"<div>{content}</div></details>"
-        )
-    return content
+    return escape(str(value)).replace("\n", "<br>")
 
 
 def generate_html_table(df_calendar, include_results=False):
@@ -238,29 +230,6 @@ template: page
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     var tableEl = document.getElementById("calendarTable");
-
-    function expandCalendarDetails() {
-        var states = [];
-        if (!tableEl) return states;
-        tableEl.querySelectorAll("details").forEach(function(detail) {
-            states.push({ element: detail, open: detail.open });
-            detail.open = true;
-        });
-        return states;
-    }
-
-    function restoreCalendarDetails(states) {
-        states.forEach(function(state) { state.element.open = state.open; });
-    }
-
-    var printDetailStates = [];
-    window.addEventListener("beforeprint", function() {
-        printDetailStates = expandCalendarDetails();
-    });
-    window.addEventListener("afterprint", function() {
-        restoreCalendarDetails(printDetailStates);
-    });
-
     var printAction = document.getElementById("calendarPrintAction");
     if (printAction) printAction.addEventListener("click", function(e) { e.preventDefault(); window.print(); });
 
@@ -269,7 +238,6 @@ document.addEventListener("DOMContentLoaded", function() {
         downloadAction.addEventListener("click", function(e) {
             e.preventDefault();
             downloadAction.classList.add("disabled");
-            var detailStates = expandCalendarDetails();
             try {
                 var JsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
                 if (!JsPDFConstructor) {
@@ -307,7 +275,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 });
                 doc.save("%%PDF_FILENAME%%");
             } finally {
-                restoreCalendarDetails(detailStates);
                 downloadAction.classList.remove("disabled");
             }
         });
