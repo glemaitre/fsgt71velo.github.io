@@ -36,12 +36,19 @@ COLOR_DURATION_RACE = {
 }
 
 SHEET_ID = "1YNkcbR3YMwbw6H-GO43PByu7q8AEeY7uTPXEH2FwmYM"
+PREVIEW_SHEET_ID = "1ItHh4M2170hLiTzobIXQoEEyp9uKDFCu7si8JoB9dxQ"
 SHEET_CALENDAR = "calendar"
 SEASON_YEAR = 2027
 URL_CALENDAR = (
     f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/"
     f"tq?tqx=out:csv&sheet={SHEET_CALENDAR}"
 )
+PREVIEW_URL_CALENDAR = (
+    f"https://docs.google.com/spreadsheets/d/{PREVIEW_SHEET_ID}/gviz/"
+    f"tq?tqx=out:csv&sheet={SHEET_CALENDAR}"
+)
+PREVIEW_PAGE_URL = "calendrier-preview/index.html"
+PREVIEW_HEADING = f"Calendrier des événements {SEASON_YEAR} — brouillon"
 
 
 def generate_html_table(df_calendar, include_results=False):
@@ -351,3 +358,10 @@ document.addEventListener("DOMContentLoaded", function() {
 if __name__ == "__main__":
     """Entry point for the pixi task."""
     generate_markdown_webpage("content/pages/calendar.md")
+    generate_markdown_webpage(
+        "content/pages/calendar-preview.md",
+        url_calendar=PREVIEW_URL_CALENDAR,
+        page_title=PREVIEW_HEADING,
+        page_url=PREVIEW_PAGE_URL,
+        heading=PREVIEW_HEADING,
+    )
