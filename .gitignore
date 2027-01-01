@@ -184,6 +184,7 @@ cython_debug/
 scratch/*
 content/pages/clubs.md
 content/pages/calendar.md
+content/pages/calendar-preview.md
 content/pages/rapport.md
 content/pages/results.md
 content/pages/licences_fsgt.md

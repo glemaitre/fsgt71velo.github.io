@@ -1,13 +1,19 @@
 import pandas as pd
+import pytest
 
 from ..generate_calendar import (
     COLOR_CIRCUIT_LENGTH,
     COLOR_DURATION_RACE,
     COLOR_TYPE_OF_RACE,
+    PREVIEW_HEADING,
+    PREVIEW_PAGE_URL,
+    PREVIEW_SHEET_ID,
+    PREVIEW_URL_CALENDAR,
     SHEET_CALENDAR,
     SHEET_ID,
     URL_CALENDAR,
     generate_html_table,
+    generate_markdown_webpage,
 )
 
 
@@ -21,11 +27,27 @@ def test_calendar_google_sheet():
     )
 
 
-def test_calendar_dataframe():
+def test_preview_calendar_google_sheet():
+    """Check that the preview uses its own sheet and output URL."""
+    assert PREVIEW_SHEET_ID == "1ItHh4M2170hLiTzobIXQoEEyp9uKDFCu7si8JoB9dxQ"
+    assert PREVIEW_URL_CALENDAR == (
+        f"https://docs.google.com/spreadsheets/d/{PREVIEW_SHEET_ID}/gviz/"
+        f"tq?tqx=out:csv&sheet={SHEET_CALENDAR}"
+    )
+    assert PREVIEW_PAGE_URL == "calendrier-preview/index.html"
+    assert PREVIEW_HEADING == "Calendrier des événements 2027 — brouillon"
+
+
+@pytest.mark.parametrize(
+    "url_calendar",
+    [URL_CALENDAR, PREVIEW_URL_CALENDAR],
+    ids=["production", "preview"],
+)
+def test_calendar_dataframe(url_calendar):
     """Check that the loaded dataframe contains the expected information to build the
     HTML page.
     """
-    df_calendar = pd.read_csv(URL_CALENDAR, dayfirst=True, parse_dates=["Date"])
+    df_calendar = pd.read_csv(url_calendar, dayfirst=True, parse_dates=["Date"])
 
     expected_columns = [
         "Date",
@@ -93,6 +115,25 @@ def test_generate_html_table():
     assert html_table.startswith(header)
     end_table = "</tbody></table>"
     assert html_table.endswith(end_table)
+
+
+def test_generate_preview_markdown_webpage(tmp_path):
+    """Check that the preview page is rendered at its separate URL."""
+    filename = tmp_path / "calendar-preview.md"
+    generate_markdown_webpage(
+        filename,
+        url_calendar=PREVIEW_URL_CALENDAR,
+        page_title=PREVIEW_HEADING,
+        page_url=PREVIEW_PAGE_URL,
+        heading=PREVIEW_HEADING,
+    )
+
+    content = filename.read_text(encoding="utf-8")
+    assert f"title: {PREVIEW_HEADING}" in content
+    assert f"url: {PREVIEW_PAGE_URL}" in content
+    assert f"save_as: {PREVIEW_PAGE_URL}" in content
+    assert PREVIEW_HEADING in content
+    assert '<table class="table" id="calendarTable">' in content
 
 
 def test_generate_html_table_includes_year_in_headers_and_dates():
